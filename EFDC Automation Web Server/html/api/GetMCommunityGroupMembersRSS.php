@@ -72,7 +72,7 @@ function sanitizeLdapQueryCN($val) {
 if (isset($_GET['groupName'])) {
 	$groupName = trim(explode("@", trim($_GET['groupName']), 2)[0]); // Remove @umich.edu and @med.umich.edu
 	$groupNameLDAPSanitized = sanitizeLdapQueryCN($groupName); // Sanitize for use in LDAP search query
-	$groupNameHTMLSanitized = htmlentities($groupName, ENT_QUOTES | ENT_QUOTES,ENT_XHTML); // Sanitize for displaying in RSS feed
+	$groupNameHTMLSanitized = htmlspecialchars($groupName, ENT_QUOTES | ENT_XML1, 'UTF-8'); // Sanitize for displaying in RSS feed
 }
 if($groupName=="") {
 		$errorMessage .= "Group name was not provided. \nPlease provide a valid MCommunity group name or email address, e.g.:  /GetMCommunityGroupMembersRSS?groupName=MyMCommunityGroup@umich.edu \n";

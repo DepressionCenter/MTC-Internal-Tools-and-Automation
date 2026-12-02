@@ -51,7 +51,7 @@ $orgNameHTMLSanitized = ""; // sanitized for displaying in RSS feed
 // Get query string parameters and Sanitize them
 if (isset($_GET['orgName'])) {
 	$orgName = $_GET['orgName']; // Get alue from URL parameter
-	$orgNameHTMLSanitized = htmlentities($orgName, ENT_QUOTES | ENT_QUOTES,ENT_XHTML); // Sanitize for displaying in RSS feed
+	$orgNameHTMLSanitized = htmlspecialchars($orgName, ENT_QUOTES | ENT_XML1, 'UTF-8'); // Sanitize for displaying in RSS feed
 }
 
 
@@ -96,7 +96,7 @@ try {
  <lastBuildDate><?php echo date('r'); ?></lastBuildDate>
  <pubDate><?php echo date('r'); ?></pubDate>
  <ttl>720</ttl>
- <comments><?php echo htmlentities($errorMessage, ENT_QUOTES | ENT_QUOTES,ENT_XHTML); ?></comments>
+ <comments><?php echo htmlspecialchars($errorMessage, ENT_QUOTES | ENT_XML1, 'UTF-8'); ?></comments>
 
 <?php
 // If connected successfully, extract values, sanitize, and re-format as individual RSS items
@@ -116,11 +116,11 @@ if ($orgName!="" and !is_null($githubRepos) and $errorMessage=="") {
 		}
 		echo "<td style=\"min-width: 30%;\">";
 		echo "<h3><strong>";
-		echo "<a href=\"" . "https://github.com/" . $orgName . "/" . htmlentities($repo->name, ENT_QUOTES | ENT_QUOTES,ENT_XHTML) . "\">";
-		echo htmlentities($repo->name, ENT_QUOTES | ENT_QUOTES,ENT_XHTML);
+		echo "<a href=\"" . "https://github.com/" . $orgName . "/" . htmlspecialchars($repo->name, ENT_QUOTES | ENT_XML1, 'UTF-8') . "\">";
+		echo htmlspecialchars($repo->name, ENT_QUOTES | ENT_XML1, 'UTF-8');
 		echo "</a>";
 		echo "</strong></h3>";
-		echo "<p>" . htmlentities($repo->description, ENT_QUOTES | ENT_QUOTES,ENT_XHTML) . "</p>";
+		echo "<p>" . htmlspecialchars($repo->description, ENT_QUOTES | ENT_XML1, 'UTF-8') . "</p>";
 		echo "</td>\n";
 		if($iterationCounter % 3 == 0) {
 			echo "</tr>\n";
@@ -131,7 +131,7 @@ if ($orgName!="" and !is_null($githubRepos) and $errorMessage=="") {
 		}
 	echo "</table>\n</div>\n";
 	echo "\n]]>\n</description>\n";
-	echo "<comments>" . htmlentities($errorMessage, ENT_QUOTES | ENT_QUOTES,ENT_XHTML) . "</comments>";
+	echo "<comments>" . htmlspecialchars($errorMessage, ENT_QUOTES | ENT_XML1, 'UTF-8') . "</comments>";
 	if($errorMessage=='') { echo "<category>SUCCESS</category>"; } else { echo "<category>ERROR</category>\n"; }
 	echo "</item>\n";
 }
