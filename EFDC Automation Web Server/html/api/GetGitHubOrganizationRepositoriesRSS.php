@@ -48,7 +48,7 @@ $orgNameHTMLSanitized = ""; // sanitized for displaying in RSS feed
 // Get query string parameters and Sanitize them
 if (isset($_GET['orgName'])) {
 	$orgName = $_GET['orgName']; // Get alue from URL parameter
-	$orgNameHTMLSanitized = htmlentities($orgName, ENT_QUOTES | ENT_QUOTES,ENT_XHTML); // Sanitize for displaying in RSS feed
+	$orgNameHTMLSanitized = htmlspecialchars($orgName, ENT_QUOTES | ENT_XML1, 'UTF-8'); // Sanitize for displaying in RSS feed
 }
 
 
@@ -93,24 +93,24 @@ try {
  <lastBuildDate><?php echo date('r'); ?></lastBuildDate>
  <pubDate><?php echo date('r'); ?></pubDate>
  <ttl>720</ttl>
- <comments><?php echo htmlentities($errorMessage, ENT_QUOTES | ENT_QUOTES,ENT_XHTML); ?></comments>
+ <comments><?php echo htmlspecialchars($errorMessage, ENT_QUOTES | ENT_XML1, 'UTF-8'); ?></comments>
 
 <?php
 // If connected successfully, extract values, sanitize, and re-format as individual RSS items
 if ($orgName!="" and !is_null($githubRepos) and $errorMessage=="") {
 	foreach ($githubRepos->payload->repositories as $repo) {
 		echo "<item>";
-		if($repo->name=="") {echo "<title>InvalidRepository</title>";} else {echo "\n<title>" . htmlentities($repo->name, ENT_QUOTES | ENT_QUOTES,ENT_XHTML) . "</title>";}
-		if($repo->name=="") {echo "\n<link>" . "https://github.com/" . $orgName . "</link>";} else {echo "<link>" . "https://github.com/" . $orgName . "/" . htmlentities($repo->name, ENT_QUOTES | ENT_QUOTES,ENT_XHTML) . "</link>";}
-		if($repo->name=="") {echo "\n<source>" . "https://github.com/" . $orgNameHTMLSanitized . "</source>";} else {echo "<source>" . "https://github.com/" . $orgNameHTMLSanitized . "/" . htmlentities($repo->name, ENT_QUOTES | ENT_QUOTES,ENT_XHTML) . "</source>";}
+		if($repo->name=="") {echo "<title>InvalidRepository</title>";} else {echo "\n<title>" . htmlspecialchars($repo->name, ENT_QUOTES | ENT_XML1, 'UTF-8') . "</title>";}
+		if($repo->name=="") {echo "\n<link>" . "https://github.com/" . $orgName . "</link>";} else {echo "<link>" . "https://github.com/" . $orgName . "/" . htmlspecialchars($repo->name, ENT_QUOTES | ENT_XML1, 'UTF-8') . "</link>";}
+		if($repo->name=="") {echo "\n<source>" . "https://github.com/" . $orgNameHTMLSanitized . "</source>";} else {echo "<source>" . "https://github.com/" . $orgNameHTMLSanitized . "/" . htmlspecialchars($repo->name, ENT_QUOTES | ENT_XML1, 'UTF-8') . "</source>";}
 		if (isset($repo->lastUpdated->timestamp) and $repo->lastUpdated->timestamp != '') {
 			$pubDate = date_create($repo->lastUpdated->timestamp);
 		} else {
 			$pubDate = getdate();
 		}
 		echo "\n<pubDate>" . $pubDate->format('r') . "</pubDate>";
-		echo "<description>" . htmlentities($repo->description, ENT_QUOTES | ENT_QUOTES,ENT_XHTML) . "</description>";
-		echo "<comments>" . htmlentities($errorMessage, ENT_QUOTES | ENT_QUOTES,ENT_XHTML) . "</comments>";
+		echo "<description>" . htmlspecialchars($repo->description, ENT_QUOTES | ENT_XML1, 'UTF-8') . "</description>";
+		echo "<comments>" . htmlspecialchars($errorMessage, ENT_QUOTES | ENT_XML1, 'UTF-8') . "</comments>";
 		if($errorMessage=='') { echo "<category>SUCCESS</category>"; } else { echo "<category>ERROR</category>"; }
 		echo "</item>\n";
 	}
