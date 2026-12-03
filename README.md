@@ -38,13 +38,16 @@ If you need assistance identifying a contact person, email the EFDC's Mobile Tec
 
 
 ## Credits
-#### Contributors:
-+ Eisenberg Family Depression Center [(@DepressionCenter)](https://github.com/DepressionCenter/)
+### Authors:
 + Gabriel Mongefranco [(@gabrielmongefranco)](https://github.com/gabrielmongefranco)
++ Eisenberg Family Depression Center [(@DepressionCenter)](https://github.com/DepressionCenter/)
+
+### Contributors:
++ [@Beehtrix](https://github.com/Beehtrix)
 
 
 
-#### This work is based in part on the following projects, libraries and/or studies:
+### This work is based in part on the following projects, libraries and/or studies:
 + None
 
 
