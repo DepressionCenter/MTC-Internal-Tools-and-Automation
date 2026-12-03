@@ -1,7 +1,8 @@
 <?php
 /**
  * Verification: RSS text escaping must remain valid XML (no HTML named entities).
- * Run: php "EFDC Automation Web Server/html/api/test_rss_xml_escaping.php"
+ * Run: php tests/test_rss_xml_escaping.php
+ * Kept outside the web root (html/) so it is never served once deployed.
  */
 
 function rss_xml_escape(string $value): string
